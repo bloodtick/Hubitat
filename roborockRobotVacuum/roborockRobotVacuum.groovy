@@ -1253,7 +1253,6 @@ Integer qSize() {
 
 //https://github.com/copystring/ioBroker.roborock/blob/621351f58c6ef6c2d6cd2b9d7525cb8ca763ede8/lib/deviceFeatures.js
 @Field static final Map errorCodes = [
-	-1: "Unknown dock error",
 	0: "No error",
 	1: "Laser sensor fault",
 	2: "Collision sensor fault",
