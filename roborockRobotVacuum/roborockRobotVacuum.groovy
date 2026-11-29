@@ -19,7 +19,7 @@
  *  Author: bloodtick
  *  Date: 2024-04-18
  */
-public static String version() {return "1.1.13"}  // local: shared robots (receivedDevices) + MQTT keep-alive, see mqttKeepAlive()
+public static String version() {return "1.1.14"}
 
 import groovy.json.JsonOutput
 import groovy.json.JsonSlurper
@@ -1253,6 +1253,7 @@ Integer qSize() {
 
 //https://github.com/copystring/ioBroker.roborock/blob/621351f58c6ef6c2d6cd2b9d7525cb8ca763ede8/lib/deviceFeatures.js
 @Field static final Map errorCodes = [
+	-1: "Unknown dock error",
 	0: "No error",
 	1: "Laser sensor fault",
 	2: "Collision sensor fault",
@@ -1278,13 +1279,24 @@ Integer qSize() {
 	22: "Charge sensor problem",
 	23: "Dock problem",
 	24: "No-go zone or invisible wall detected",
+	32: "Dock dust bin or filter missing",
+	33: "Auto-empty dock fan error",
+	34: "Auto-empty dock duct blocked",
+	35: "Auto-empty dock voltage error",
+	38: "Clean water tank empty",
+	39: "Dirty water tank full",
+	42: "Dock maintenance brush jammed",
+	44: "Dock water filter blocked or dirty tank latch open",
+	46: "Dock dust bin missing",
+	53: "Dock cleaning tank full or blocked",
 	254: "Bin full",
 	255: "Internal error",
-    256: "Wifi Offline",  // added 1.1.2 and deprecated wifi attribute
-    257: "Authorization error", // added 1.1.5
+	256: "Wifi Offline",  // added 1.1.2 and deprecated wifi attribute
+	257: "Authorization error", // added 1.1.5
 ]
 
 @Field static final List stateDoNotRefreshCodes = [ 0,1,2,3,9,10,12,14,100 ]
+// https://raw.githubusercontent.com/Python-roborock/python-roborock/cd6f263f5910b9f67f1cfbbbcd40f8bbed39a61e/roborock/data/v1/v1_code_mappings.py
 @Field static final Map stateCodes  = [
 	0: "Unknown",
 	1: "Initiating",
@@ -1307,16 +1319,35 @@ Integer qSize() {
 	18: "Room Clean",
 	22: "Emptying Dust Bin",
 	23: "Washing the mop",
+	25: "Washing the mop",
 	26: "Going to wash the mop",
 	28: "In call",
 	29: "Mapping",
+	30: "Egg Attack",
+	32: "Patrol",
+	33: "Attaching the mop",
+	34: "Detaching the mop",
 	100: "Charged",
-    
-    500: "Authorization error",
-    501: "Authorization Requires PIN", 
-    502: "Waiting for Authorization PIN",
-    503: "Authorized",
-    504: "Error requesting PIN",
+	101: "Device Offline",
+	103: "Locked",
+	202: "Stopping air drying",
+
+	500: "Authorization error",
+	501: "Authorization Requires PIN",
+	502: "Waiting for Authorization PIN",
+	503: "Authorized",
+	504: "Error requesting PIN",
+
+	6301: "Mopping",
+	6302: "Vacuum and Mop (Vacuuming)",
+	6303: "Vacuum and Mop (Mopping)",
+	6304: "Room Mopping",
+	6305: "Room Vacuum and Mop (Vacuuming)",
+	6306: "Room Vacuum and Mop (Mopping)",
+	6307: "Zone Mopping",
+	6308: "Zone Vacuum and Mop (Vacuuming)",
+	6309: "Zone Vacuum and Mop (Mopping)",
+	6310: "Returning to dock to wash the mop",
 ]
 
 @Field static final Map fanPowerCodes  = [
